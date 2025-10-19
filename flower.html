@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Chúc mừng 20/10</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fffafa);
+            overflow: hidden;
+            font-family: "Mali", cursive;
+            height: 100vh;
+            position: relative;
+        }
+
+        .center-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.9));
+            padding: 40px 50px;
+            border-radius: 30px;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #c2185b;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(216, 27, 96, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            z-index: 1;
+            max-width: 90%;
+            animation: pulse 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .center-message strong {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #d81b60, #f06292, #d81b60);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 99;
+            display: none;
+            animation: fadeInOverlay 0.3s ease;
+        }
+
+        @keyframes fadeInOverlay {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f8 100%);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(216, 27, 96, 0.4);
+            padding: 30px;
+            text-align: center;
+            z-index: 100;
+            width: 90%;
+            max-width: 400px;
+            display: none;
+            animation: popupShow 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes popupShow {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5) rotate(-5deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        /* .popup::before {
+            content: '🌸';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: bounce 1s ease-in-out infinite;
+        } */
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .popup-content {
+            margin-top: 20px;
+        }
+
+        .popup img {
+            max-width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 3px solid white;
+        }
+
+        .popup p {
+            font-size: 1.1rem;
+            color: #d81b60;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .popup button {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #d81b60 0%, #f06292 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(216, 27, 96, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .popup button:hover {
+            background: linear-gradient(135deg, #ad1457 0%, #e91e63 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.5);
+        }
+
+        .popup button:active {
+            transform: translateY(0);
+        }
+
+        .falling-letter {
+            position: absolute;
+            top: -100px;
+            width: 50px;
+            height: auto;
+            animation: fall linear;
+            cursor: pointer;
+            user-select: none;
+            z-index: 2;
+            animation-duration: 8s;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .falling-letter:hover {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 10px 20px rgba(216, 27, 96, 0.4));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            20% {
+                transform: translateY(20vh) translateX(-20px) rotate(-10deg);
+            }
+
+            40% {
+                transform: translateY(40vh) translateX(15px) rotate(8deg);
+            }
+
+            60% {
+                transform: translateY(60vh) translateX(-15px) rotate(-6deg);
+            }
+
+            80% {
+                transform: translateY(80vh) translateX(10px) rotate(4deg);
+            }
+
+            100% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes letterClick {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.3) rotate(360deg);
+            }
+
+            100% {
+                transform: scale(0) rotate(720deg);
+            }
+        }
+
+        .letter-clicked {
+            animation: letterClick 0.6s ease-out forwards !important;
+        }
+
+        .heart {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            animation: explode 2s ease-out forwards;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(-50%, -50%) translate(0, 0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .center-gif {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            max-width: 40vw;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* ------------------------------
+        Responsive cho màn hình nhỏ
+        ---------------------------------- */
+        @media (max-width: 768px) {
+            .center-message {
+                width: calc(100% - 20px);
+                max-width: none;
+                padding: 20px 15px;
+                font-size: 1.1rem;
+                border-radius: 20px;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .center-message strong {
+                font-size: 1.3rem;
+                margin-bottom: 10px;
+            }
+
+            .popup {
+                width: 90%;
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .popup img {
+                border-radius: 10px;
+                margin-bottom: 15px;
+            }
+
+            .popup p {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .popup button {
+                padding: 10px 25px;
+                font-size: 0.95rem;
+            }
+
+            .falling-letter {
+                width: 40px;
+                animation-duration: 9s;
+            }
+
+            .heart {
+                font-size: 18px !important;
+            }
+
+            .falling-letter::before {
+                content: '';
+                position: absolute;
+                top: -10px;
+                left: -10px;
+                right: -10px;
+                bottom: -10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Thông điệp chúc mừng-->
+    <div class="center-message">
+        <strong>Chúc mừng 20-10</strong> <!--Sửa tiêu đề chúc mừng ở đây-->
+        <span id="centerText">
+            Ngày Phụ nữ Việt Nam<br> <!-- Sử lời nhắn hiển thị đầu ở đây-->
+            Mong Em luôn rạng rỡ như những bó hoa!
+        </span>
+    </div>
+
+    <!-- Ảnh động trang trí -->
+    <img src="https://th.bing.com/th/id/R.e6f27054d124b3f007ce1a606b84c3e3?rik=%2fziXM2o%2fOmDg4Q&pid=ImgRaw&r=0" alt="GIF" class="center-gif" /> <!-- Thay ảnh động bên dưới -->
+
+    <!-- Hiển thị lời chúc -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <img id="popupImage" src="" alt="Lời chúc">
+            <p id="popupMessage">Lời chúc ở đây</p>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Nhạc nền  -->
+    <audio id="player" src="https://s143.convertio.me/p/7Aa7VwXfyN31RDQiMHgSRw/96dc28eeafa7be71580bf19f7416d3fd/video-nh%E1%BA%A1c.mp3"></audio> <!-- Sửa bài hát ở đây -->
+
+    <script>
+        //Sửa ảnh và lời nhắn ở đây
+        const messages = [
+            {
+                img: "https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/565788025_1360699475613327_3058457089422691421_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEz3fxiZAnJpWqSOItd6ubE8Az1wKUTIDHwDPXApRMgMWowFvrUyi3Y8mOZYwTW_gLfaVbngqJ-rVS-BVGbI7Lk&_nc_ohc=nsTayiKytr4Q7kNvwHLUwi3&_nc_oc=Adm1umHOTh5M0HydIiCGodXDL-JAOH_fpvGw2_dLevSTFVypXv0JBiL-xN08h-h7zmE&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=sYix3paQWacGTvAcJzPSDQ&oh=00_AfeLH8nA_V22HU6mtbBVg3NbWagtOphCJ6iqYI2it9FN3g&oe=68FB1998", //Thay ảnh
+                text: "Chúc Em luôn vui vẻ, xinh đẹp và ngập tràn yêu thương!" //Thay lời nhắn
+            },
+            {
+                img: "https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/565319133_1360699795613295_2523923895285713112_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeENThW0h1Shxc8P_-Nha5ipzYEsptFfJqTNgSym0V8mpCntnpdeFLSVPNY6Qn77NG56gX4ZsIN9sffUeg88Z3HI&_nc_ohc=z_TBEYq0VnAQ7kNvwESLg-W&_nc_oc=AdklkbMWi62UR1YNzB97fZK_xsjzfC1eFKqe11_HdfKhTotLt502EF_1Fxsj46TRDk4&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=_B4g69RJ0c9xiFd6qkDLmg&oh=00_AfdKmxFTJuIImmW5SQkgQ3V_5Ql8aYsdRixbZVSYRvLSxw&oe=68FB418D",
+                text: "Mỗi ngày của Em đều là một đoá hoa nở rộ."
+            },
+            {
+                img: "https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/565761187_1360699955613279_1996394835511512179_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEcmU_fzINaMGdfsooM_OG2iOWp6IC7vquI5anogLu-qzFjNSzBhUpy7J38zyvsSiTDGs0i1k-PTLRVtvgCglcJ&_nc_ohc=9egzkKI1sNgQ7kNvwEmxQAB&_nc_oc=Adl1Xf_73KfmHefDDu_tTervCF8eKpd0Dsg95U-E8mEctPwzTjna05qDdmg_lnShiRQ&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=R7e1nCk61zyGh49lrEyJgg&oh=00_AfdNfdpj0yysI-wgBXN7Pk4MbhUWM9KeG5S-UVZJpWG01Q&oe=68FB136A",
+                text: "Cảm ơn Em vì đã luôn mạnh mẽ và tuyệt vời như thế!"
+            },
+            {
+                img: "https://scontent.fsgn5-12.fna.fbcdn.net/v/t39.30808-6/567681788_1360700202279921_3074421133893343699_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeH39D5hq9yMPBsN2H6mbitgY_YDIqZEL1tj9gMipkQvW4KY4JUtGjB4Ek4lZULSK9rtDxyf7-7Z52Y5Opp9NMXN&_nc_ohc=1kiyeNEeONwQ7kNvwEIV4Jn&_nc_oc=Adlw-WJmcvJ1RMBg09NnetwGt13y5RVptY9tPAwzPya0n0UmoVj5Wxt8HjVk1wHZbCY&_nc_zt=23&_nc_ht=scontent.fsgn5-12.fna&_nc_gid=SPvSfcLHc6S9SVa8UGJqaA&oh=00_AfcLEGdlTVgIfUaI6OWVOAz8zNGp7iDLwGfL4z3i8pCMTw&oe=68FB30DB",
+                text: "Chúc Em một ngày 20/10 thật hạnh phúc và trọn vẹn! "
+            },
+            {
+                img: "https://scontent.fsgn5-10.fna.fbcdn.net/v/t39.30808-6/564800965_1360699182280023_1946145569842025150_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGnjtKtpOBO2MAHmO125npplmHppWRcjU6WYemlZFyNTllXeMq6Sse3VxhT2ZK8l_YBXjFgNMe19Q2SRt7ULoqB&_nc_ohc=HzfDARo7XoIQ7kNvwEXJxi_&_nc_oc=Adk2POuR_nNDjR5DNgdJTQm62KbDkGVsG7ZIiJXXzel4U9afo-GEvq238CiXs5V_5UM&_nc_zt=23&_nc_ht=scontent.fsgn5-10.fna&_nc_gid=0izgkz_pFvIUgxqfRdfkEA&oh=00_AfeDEDMHU3Rm_edDGSvLQv4U6LH6G3k4VWGu88BRzD0ifQ&oe=68FB352E",
+                text: "Em là món quà tuyệt vời nhất mà cuộc sống mang lại! "
+            }
+        ];
+
+        let currentMessageIndex = 0;
+        let hasFirstLetterFallen = false;
+
+        const popup = document.getElementById("popup");
+        const overlay = document.getElementById("overlay");
+        const popupImage = document.getElementById("popupImage");
+        const popupMessage = document.getElementById("popupMessage");
+        const centerText = document.getElementById("centerText");
+        //Thay những ảnh rơi từ trên xuống ở đây
+        const letterImages = [
+            "https://scontent.fsgn5-10.fna.fbcdn.net/v/t39.30808-6/564800965_1360699182280023_1946145569842025150_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGnjtKtpOBO2MAHmO125npplmHppWRcjU6WYemlZFyNTllXeMq6Sse3VxhT2ZK8l_YBXjFgNMe19Q2SRt7ULoqB&_nc_ohc=HzfDARo7XoIQ7kNvwEXJxi_&_nc_oc=Adk2POuR_nNDjR5DNgdJTQm62KbDkGVsG7ZIiJXXzel4U9afo-GEvq238CiXs5V_5UM&_nc_zt=23&_nc_ht=scontent.fsgn5-10.fna&_nc_gid=0izgkz_pFvIUgxqfRdfkEA&oh=00_AfeDEDMHU3Rm_edDGSvLQv4U6LH6G3k4VWGu88BRzD0ifQ&oe=68FB352E",
+            "https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/565788025_1360699475613327_3058457089422691421_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEz3fxiZAnJpWqSOItd6ubE8Az1wKUTIDHwDPXApRMgMWowFvrUyi3Y8mOZYwTW_gLfaVbngqJ-rVS-BVGbI7Lk&_nc_ohc=nsTayiKytr4Q7kNvwHLUwi3&_nc_oc=Adm1umHOTh5M0HydIiCGodXDL-JAOH_fpvGw2_dLevSTFVypXv0JBiL-xN08h-h7zmE&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=sYix3paQWacGTvAcJzPSDQ&oh=00_AfeLH8nA_V22HU6mtbBVg3NbWagtOphCJ6iqYI2it9FN3g&oe=68FB1998",
+            "https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/565319133_1360699795613295_2523923895285713112_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeENThW0h1Shxc8P_-Nha5ipzYEsptFfJqTNgSym0V8mpCntnpdeFLSVPNY6Qn77NG56gX4ZsIN9sffUeg88Z3HI&_nc_ohc=z_TBEYq0VnAQ7kNvwESLg-W&_nc_oc=AdklkbMWi62UR1YNzB97fZK_xsjzfC1eFKqe11_HdfKhTotLt502EF_1Fxsj46TRDk4&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=_B4g69RJ0c9xiFd6qkDLmg&oh=00_AfdKmxFTJuIImmW5SQkgQ3V_5Ql8aYsdRixbZVSYRvLSxw&oe=68FB418D",
+            "https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/565761187_1360699955613279_1996394835511512179_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEcmU_fzINaMGdfsooM_OG2iOWp6IC7vquI5anogLu-qzFjNSzBhUpy7J38zyvsSiTDGs0i1k-PTLRVtvgCglcJ&_nc_ohc=9egzkKI1sNgQ7kNvwEmxQAB&_nc_oc=Adl1Xf_73KfmHefDDu_tTervCF8eKpd0Dsg95U-E8mEctPwzTjna05qDdmg_lnShiRQ&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=R7e1nCk61zyGh49lrEyJgg&oh=00_AfdNfdpj0yysI-wgBXN7Pk4MbhUWM9KeG5S-UVZJpWG01Q&oe=68FB136A",
+            "https://scontent.fsgn5-12.fna.fbcdn.net/v/t39.30808-6/567681788_1360700202279921_3074421133893343699_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeH39D5hq9yMPBsN2H6mbitgY_YDIqZEL1tj9gMipkQvW4KY4JUtGjB4Ek4lZULSK9rtDxyf7-7Z52Y5Opp9NMXN&_nc_ohc=1kiyeNEeONwQ7kNvwEIV4Jn&_nc_oc=Adlw-WJmcvJ1RMBg09NnetwGt13y5RVptY9tPAwzPya0n0UmoVj5Wxt8HjVk1wHZbCY&_nc_zt=23&_nc_ht=scontent.fsgn5-12.fna&_nc_gid=SPvSfcLHc6S9SVa8UGJqaA&oh=00_AfcLEGdlTVgIfUaI6OWVOAz8zNGp7iDLwGfL4z3i8pCMTw&oe=68FB30DB",
+        ];
+
+        function createHeartExplosion(x, y) {
+            //Thay icon khi ấn thư, hoa, quà
+            const hearts = ['💗'];
+            const numHearts = 12;
+
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+                const angle = (Math.PI * 2 / numHearts) * i;
+                const distance = Math.random() * 80 + 40;
+
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+                heart.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+                heart.style.fontSize = (Math.random() * 10 + 20) + 'px';
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }
+        }
+
+        function createFallingLetter() {
+            const letter = document.createElement("img");
+            const randomImage = letterImages[Math.floor(Math.random() * letterImages.length)];
+            letter.src = randomImage;
+            letter.classList.add("falling-letter");
+            letter.style.left = Math.random() * (window.innerWidth - 50) + "px";
+            letter.addEventListener("click", (e) => {
+                createHeartExplosion(e.clientX, e.clientY);
+                letter.classList.add('letter-clicked');
+                setTimeout(() => {
+                    showPopup();
+                }, 300);
+            });
+
+            document.body.appendChild(letter);
+
+            setTimeout(() => {
+                letter.remove();
+            }, 8000);
+        }
+
+        function showPopup() {
+            const message = messages[currentMessageIndex];
+            popupImage.src = message.img;
+            popupMessage.textContent = message.text;
+            popup.style.display = "block";
+            overlay.classList.add("active");
+
+            popup.dataset.currentMessage = message.text;
+
+            currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+        }
+
+        function closePopup() {
+            popup.style.display = "none";
+            overlay.classList.remove("active");
+
+            if (popup.dataset.currentMessage) {
+                centerText.innerHTML = popup.dataset.currentMessage;
+            }
+        }
+
+        document.body.addEventListener("click", function () {
+            const player = document.getElementById("player");
+            if (player.paused) {
+                player.play();
+            }
+        });
+
+        overlay.addEventListener("click", closePopup);
+        setInterval(() => {
+            createFallingLetter();
+        }, 1000);
+    </script>
+
+</body>
+
+</html>
